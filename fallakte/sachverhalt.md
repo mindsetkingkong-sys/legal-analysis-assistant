@@ -24,7 +24,10 @@
 ## Status der Selbstvertretung
 
 - Beschuldigter ist unvertreten (kein Rechtsanwalt)
-- Auskunfts-/Abschriftenantrag nach § 147 Abs. 7 StPO gestellt
+- Auskunfts-/Abschriftenantrag nach § 147 Abs. 7 StPO **noch nicht
+  gestellt** — wird erstmals mit dem Rückmeldeschreiben vom 26.07.2026
+  gestellt (Korrektur: ursprünglich fälschlich als bereits gestellt
+  vermerkt)
 - Beschuldigter macht von seinem Schweigerecht Gebrauch; Äußerungsbogen wird
   nicht ausgefüllt zurückgesandt
 
@@ -50,3 +53,6 @@
 ## Änderungsprotokoll
 
 - 26.07.2026: Ersterfassung des Sachverhalts, Anlage der Fallakte.
+- 26.07.2026: Korrektur — Antrag nach § 147 Abs. 7 StPO war entgegen
+  ursprünglicher Annahme noch nicht gestellt; wird nun mit dem
+  Rückmeldeschreiben erstmals gestellt.

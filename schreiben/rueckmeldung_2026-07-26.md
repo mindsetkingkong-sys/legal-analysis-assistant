@@ -24,8 +24,8 @@ Beschuldigte(r)" vom 17.07.2026
 1. Ausdrückliche Berufung auf das Schweigerecht (§ 136 Abs. 1 Satz 2 StPO
    i. V. m. § 163a Abs. 4 StPO) — der Äußerungsbogen wird **nicht**
    ausgefüllt zurückgesandt.
-2. Verweis auf den bereits gestellten Akteneinsichts-/Auskunftsantrag nach
-   § 147 Abs. 7 StPO (für unvertretene Beschuldigte) und Bitte um
+2. Erstmalige, ausdrückliche Antragstellung auf Akteneinsicht/Auskunft nach
+   § 147 Abs. 7 StPO (für unvertretene Beschuldigte) und Bitte um zeitnahe
    Bearbeitung.
 3. Ausdrücklicher Vorbehalt, sich nach Akteneinsicht ggf. zur Sache zu
    äußern — keine inhaltliche Aussage zum Tatvorwurf, kein Zugeständnis.
@@ -36,8 +36,8 @@ Beschuldigte(r)" vom 17.07.2026
 - Das Schreiben macht **keine** Angaben zur Sache — weder Bestätigung noch
   Bestreiten einzelner Details —, um keine verwertbaren Angaben zu
   produzieren, bevor die Aktenlage bekannt ist.
-- Es verweist konsequent auf die bereits laufende Akteneinsicht, statt
-  vorschnell Stellung zu nehmen.
+- Es stellt den Antrag auf Akteneinsicht direkt in diesem Schreiben, statt
+  vorschnell inhaltlich Stellung zu nehmen.
 - Es hält die Kommunikation mit der Behörde offen und kooperativ im
   formalen Rahmen (Eingangsbestätigung, Bearbeitungsbitte), ohne inhaltlich
   etwas preiszugeben.
