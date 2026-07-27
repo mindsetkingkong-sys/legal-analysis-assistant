@@ -1,22 +1,25 @@
 # Rückmeldung an die Polizei — Entwurf
 
-**Status:** Entwurf, noch nicht abgesendet
+**Status:** Entwurf, personalisiert, noch nicht unterschrieben/abgesendet
 **Bezug:** Az. 260708-1744-0B2687, Schreiben "Schriftliche Äußerung als
 Beschuldigte(r)" vom 17.07.2026
-**Datei zum Ausdrucken/Unterschreiben:** `rueckmeldung_2026-07-26.docx`
+**Absender:** Krzysztof Fedowski, Mastweg 59, 42349 Wuppertal
+**Empfänger:** Polizeipräsidium Wuppertal, KK 26, z. Hd. KKin Schmidt,
+Friedrich-Engels-Allee 228, 42285 Wuppertal
+**Datum im Schreiben:** Wuppertal, den 30.07.2026
+**Dateien zum Ausdrucken/Unterschreiben:** `rueckmeldung_2026-07-26.docx`
+(Word) / `rueckmeldung_2026-07-26.pdf` (PDF, ohne Office-App zu öffnen)
 
-## Vor dem Absenden prüfen/ergänzen
+## Vor dem Absenden prüfen
 
-- `[Vorname Nachname]`, `[Straße Hausnummer]`, `[PLZ Ort]` (Absenderdaten)
-  eintragen.
-- `[Anschrift der Dienststelle laut Schreiben vom 17.07.2026]` aus dem
-  Originalschreiben der Polizei übernehmen.
-- `[Ort]` im Datumszeile ergänzen (Ort der Unterzeichnung).
+- Alle Angaben (Namen, Adressen, Az., Datum) gegen das Originalschreiben
+  der Polizei abgleichen.
 - Unterschreiben (handschriftlich bei Postversand, oder wie von der
   Dienststelle akzeptiert).
 - Rückmeldefrist beachten: Schreiben datiert 17.07.2026, 2-Wochen-Frist ist
-  eine Sachbearbeitungsfrist ohne unmittelbare Rechtsfolge — trotzdem
-  zeitnah absenden empfohlen, idealerweise per Einschreiben oder mit
+  eine Sachbearbeitungsfrist ohne unmittelbare Rechtsfolge — das Datum im
+  Schreiben (30.07.2026) liegt noch innerhalb dieser Frist. Trotzdem
+  zeitnah absenden, idealerweise per Einschreiben oder mit
   Empfangsbestätigung.
 
 ## Inhalt (Kurzfassung)

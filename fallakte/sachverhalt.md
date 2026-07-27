@@ -6,8 +6,10 @@
 
 ## Verfahren
 
+- Beschuldigter: Krzysztof Fedowski, Mastweg 59, 42349 Wuppertal
 - Az.: 260708-1744-0B2687
-- Polizeipräsidium Wuppertal, Kriminalkommissariat 26
+- Polizeipräsidium Wuppertal, Kriminalkommissariat 26,
+  Friedrich-Engels-Allee 228, 42285 Wuppertal
 - Sachbearbeiterin: Schmidt, KKin
 - Schreiben "Schriftliche Äußerung als Beschuldigte(r)", datiert 17.07.2026
   - Rückmeldefrist: 2 Wochen (Sachbearbeitungsfrist, **keine** gesetzliche
