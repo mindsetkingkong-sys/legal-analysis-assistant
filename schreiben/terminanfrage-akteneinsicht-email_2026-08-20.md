@@ -10,8 +10,10 @@ vom 13.08.2026 (Amtsanwalt Tollnick)
 ## Vor dem Absenden prüfen
 
 - E-Mail-Adresse der StA gegen das Schreiben vom 13.08.2026 abgleichen.
-- Platzhalter `[Wunschtermine]` durch konkrete Terminvorschläge im
-  September 2026 ersetzen.
+- Wunschtermin ist Dienstag, 25.08.2026, 14:00–16:00 Uhr — das liegt nur
+  5 Tage in der Zukunft (heute: 20.08.2026). Damit das klappt, **heute
+  noch versenden**, sonst ist der Termin schon verplant oder organisatorisch
+  nicht mehr machbar.
 - Keine Telefonnummer hinterlegt — d. h. Rückmeldung/Terminbestätigung
   kann nur per E-Mail erfolgen. Das im Text so anzeigen (bereits
   berücksichtigt), damit die StA nicht versucht anzurufen bzw. weiß,
@@ -33,11 +35,12 @@ nehme ich das Angebot zur Akteneinsicht in den Räumlichkeiten der
 Staatsanwaltschaft Wuppertal wahr und bitte um Vereinbarung eines
 Termins.
 
-Innerhalb Ihrer Sprechzeiten (montags bis freitags 8:00–12:00 Uhr sowie
-dienstags 14:00–16:00 Uhr, ansonsten nach Vereinbarung) kämen für mich
-insbesondere folgende Termine in Frage: [Wunschtermine, z. B.
-Datum/Uhrzeit 1, Datum/Uhrzeit 2]. Über einen anderen Termin innerhalb
-der genannten Sprechzeiten kann ich mich ebenfalls kurzfristig abstimmen.
+Innerhalb Ihrer Sprechzeiten würde ich mich gerne für Dienstag, den
+25.08.2026, zwischen 14:00 und 16:00 Uhr zur Akteneinsicht anmelden.
+Sollte dieser Termin nicht möglich sein, kann ich mich auch kurzfristig
+auf einen anderen Termin innerhalb Ihrer Sprechzeiten (montags bis
+freitags 8:00–12:00 Uhr sowie dienstags 14:00–16:00 Uhr, ansonsten nach
+Vereinbarung) abstimmen.
 
 Ich bitte darum, den Termin so zu legen, dass mir nach der Akteneinsicht
 noch ausreichend Zeit verbleibt, um vor dem in Ihrem Schreiben genannten
