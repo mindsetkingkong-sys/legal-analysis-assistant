@@ -78,3 +78,7 @@
   nach Aktenlage. Neues Az. (StA statt Polizei) ergänzt.
 - 20.08.2026: Entwurf für Terminanfrage zur Akteneinsicht erstellt
   (`schreiben/terminanfrage-akteneinsicht_2026-08-20.*`).
+- 20.08.2026: Zusätzlich E-Mail-Version des Entwurfs erstellt
+  (`schreiben/terminanfrage-akteneinsicht-email_2026-08-20.md`), da
+  Versand per E-Mail schneller ist als Postweg. Bewusst ohne
+  Telefonnummer, Rückmeldung wird per E-Mail erbeten.
