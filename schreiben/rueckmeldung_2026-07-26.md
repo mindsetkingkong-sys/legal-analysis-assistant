@@ -1,6 +1,8 @@
 # Rückmeldung an die Polizei — Entwurf
 
-**Status:** Entwurf, personalisiert, noch nicht unterschrieben/abgesendet
+**Status:** Abgesendet (bestätigt per Foto, ca. Ende Juli/Anfang August 2026).
+Antwort der Staatsanwaltschaft Wuppertal vom 13.08.2026 (Az. 442 Js 3235/26)
+liegt vor — siehe `fallakte/sachverhalt.md`.
 **Bezug:** Az. 260708-1744-0B2687, Schreiben "Schriftliche Äußerung als
 Beschuldigte(r)" vom 17.07.2026
 **Absender:** Krzysztof Fedowski, Mastweg 59, 42349 Wuppertal

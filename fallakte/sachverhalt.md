@@ -7,13 +7,26 @@
 ## Verfahren
 
 - Beschuldigter: Krzysztof Fedowski, Mastweg 59, 42349 Wuppertal
-- Az.: 260708-1744-0B2687
-- Polizeipräsidium Wuppertal, Kriminalkommissariat 26,
-  Friedrich-Engels-Allee 228, 42285 Wuppertal
-- Sachbearbeiterin: Schmidt, KKin
+- Polizeiliches Az.: 260708-1744-0B2687 (Ursprungsanzeige, KK 26 Wuppertal,
+  Sachbearbeiterin Schmidt, KKin)
+- **Staatsanwaltliches Az.: 442 Js 3235/26** (Staatsanwaltschaft Wuppertal,
+  Hofaue 23, 42103 Wuppertal; zuständig: Amtsanwalt Tollnick) — Verfahren
+  liegt seit spätestens 13.08.2026 bei der StA, nicht mehr nur bei der
+  Polizei.
 - Schreiben "Schriftliche Äußerung als Beschuldigte(r)", datiert 17.07.2026
   - Rückmeldefrist: 2 Wochen (Sachbearbeitungsfrist, **keine** gesetzliche
     Frist mit Rechtsfolge)
+- Rückmeldeschreiben des Beschuldigten vom 30.07.2026 (Schweigerecht +
+  Antrag § 147 Abs. 7 StPO) — **abgesendet** (per Foto bestätigt).
+- **Antwort der StA Wuppertal vom 13.08.2026, Az. 442 Js 3235/26**
+  (Amtsanwalt Tollnick), Bezug: Schreiben vom 30.07.2026:
+  - Akteneinsicht für unvertretenen Beschuldigten nur **vor Ort in den
+    Räumlichkeiten der StA Wuppertal**, nach vorheriger Terminabsprache
+    (keine Übersendung von Abschriften angeboten).
+  - **Frist: Sollte bis 30.09.2026 keine "Einlassung" vorliegen,
+    entscheidet die StA nach Aktenlage.** Das ist eine Frist mit
+    unmittelbarer Rechtsfolge (Entscheidung ohne Anhörung des
+    Beschuldigten), keine reine Sachbearbeitungsfrist.
 
 ## Tatvorwurf
 
@@ -58,3 +71,8 @@
 - 26.07.2026: Korrektur — Antrag nach § 147 Abs. 7 StPO war entgegen
   ursprünglicher Annahme noch nicht gestellt; wird nun mit dem
   Rückmeldeschreiben erstmals gestellt.
+- 20.08.2026: Rückmeldeschreiben vom 30.07.2026 wurde nachweislich
+  abgesendet. Antwort der Staatsanwaltschaft Wuppertal vom 13.08.2026
+  (Az. 442 Js 3235/26) eingegangen: Akteneinsicht nur vor Ort nach
+  Terminabsprache; Frist bis 30.09.2026 zur Einlassung, sonst Entscheidung
+  nach Aktenlage. Neues Az. (StA statt Polizei) ergänzt.

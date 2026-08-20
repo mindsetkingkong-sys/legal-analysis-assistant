@@ -81,3 +81,14 @@ Untersuchungshaft — sollte unbedingt ein Rechtsanwalt hinzugezogen werden.
 
 - 26.07.2026: Ersteinordnung auf Basis der unverifizierten Angaben des
   Beschuldigten, vor Akteneinsicht.
+- 20.08.2026: StA Wuppertal (Az. 442 Js 3235/26) hat mit Schreiben vom
+  13.08.2026 geantwortet: Akteneinsicht nur vor Ort nach Terminabsprache,
+  Frist bis 30.09.2026 zur Einlassung sonst Entscheidung nach Aktenlage.
+  **Wichtige neue Handlungsnotwendigkeit**: Ohne zeitnahe
+  Terminvereinbarung zur Akteneinsicht bleibt bis 30.09.2026 keine
+  realistische Zeit mehr, die Aktenlage vor einer möglichen Entscheidung
+  auszuwerten und sich ggf. sachgerecht einzulassen. Termin sollte daher
+  kurzfristig angefragt werden. Angesichts einer echten, konsequenzbehafteten
+  Frist (Entscheidung nach Aktenlage ohne Anhörung) und der Notwendigkeit,
+  eine Einlassung zu formulieren, ist an dieser Stelle die Hinzuziehung
+  eines Rechtsanwalts dringend zu empfehlen.
