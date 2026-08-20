@@ -76,3 +76,5 @@
   (Az. 442 Js 3235/26) eingegangen: Akteneinsicht nur vor Ort nach
   Terminabsprache; Frist bis 30.09.2026 zur Einlassung, sonst Entscheidung
   nach Aktenlage. Neues Az. (StA statt Polizei) ergänzt.
+- 20.08.2026: Entwurf für Terminanfrage zur Akteneinsicht erstellt
+  (`schreiben/terminanfrage-akteneinsicht_2026-08-20.*`).
