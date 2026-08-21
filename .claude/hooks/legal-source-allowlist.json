@@ -1,0 +1,34 @@
+{
+  "_comment": "Domains für die Quellenhierarchie des Verification-Gates. PRIMARY_SOURCE ist für die endgültige Verifikation einer aktuellen Norm-/Rechtsprechungsfassung verbindlich. SECONDARY_SOURCE darf für Recherche/Kontext genutzt werden, ersetzt PRIMARY_SOURCE aber nicht.",
+  "PRIMARY_SOURCE": [
+    "gesetze-im-internet.de",
+    "eur-lex.europa.eu",
+    "bundesgerichtshof.de",
+    "bverfg.de",
+    "bundesverfassungsgericht.de",
+    "bverwg.de",
+    "bundesverwaltungsgericht.de",
+    "bsg.bund.de",
+    "bundessozialgericht.de",
+    "bundesfinanzhof.de",
+    "bundesarbeitsgericht.de",
+    "landesrecht.nrw.de",
+    "landesrecht-bw.de",
+    "gesetze.berlin.de",
+    "landesrecht.hessenrecht.hessen.de",
+    "recht.nrw.de",
+    "rechtsprechung-im-internet.de",
+    "justiz.nrw",
+    "sta-wuppertal.nrw.de"
+  ],
+  "SECONDARY_SOURCE": [
+    "dejure.org",
+    "juris.de",
+    "beck-online.beck.de",
+    "anwalt.de",
+    "rechtslupe.de",
+    "haufe.de",
+    "wikipedia.org",
+    "buzer.de"
+  ]
+}
