@@ -52,3 +52,26 @@ Friedrich-Engels-Allee 228, 42285 Wuppertal
 Dies ist ein Entwurf zur eigenen Prüfung, keine rechtsverbindliche
 Beratung. Bei Unsicherheiten vor dem Absenden — insbesondere wenn sich die
 Sachlage seither geändert hat — anwaltlichen Rat einholen.
+
+## NACHTRÄGLICHE KORREKTUR (21.08.2026)
+
+**Betrifft nicht das bereits versendete Original** — der Text oben
+(einschließlich Punkt 2 „Antrag ... nach § 147 Abs. 7 StPO") bleibt
+unverändert dokumentiert, weil er beschreibt, was tatsächlich versendet
+wurde.
+
+§ 147 Abs. 7 StPO war zum Zeitpunkt der Erstellung unverifiziertes,
+veraltetes Modellwissen. Nach Recherche ist aktuell § 147 Abs. 4 StPO
+einschlägig (Details und Verifikationsgrad siehe `fallakte/sachverhalt.md`,
+Korrektur vom 21.08.2026 — ein direkter Primärquellen-Abruf war in dieser
+Umgebung technisch nicht möglich, daher nicht abschließend
+primärquellenverifiziert, aber durch konsistente Rechercheergebnisse
+gestützt).
+
+**Auswirkung**: Der bereits gestellte Antrag bleibt inhaltlich als
+Akteneinsichts-/Auskunftsantrag eines unverteidigten Beschuldigten
+erkennbar und wurde von der Staatsanwaltschaft Wuppertal auch inhaltlich
+bearbeitet (siehe Antwort vom 13.08.2026, Az. 442 Js 3235/26) — die falsche
+Absatz-Bezeichnung allein hat den Antrag nicht unwirksam gemacht. Bei
+künftiger Korrespondenz in dieser Sache sollte auf § 147 Abs. 4 StPO Bezug
+genommen werden, nicht erneut auf Abs. 7.

@@ -22,9 +22,31 @@ einer Privatperson, die sich in einem laufenden Ermittlungsverfahren
   Einflussfaktoren.
 - Angaben zur Beweislage, die ausschließlich vom Beschuldigten selbst
   stammen, werden als Arbeitshypothese behandelt, nicht als gesicherter
-  Akteninhalt, bis Akteneinsicht/Auskunft nach § 147 Abs. 7 StPO vorliegt.
+  Akteninhalt, bis Akteneinsicht/Auskunft vorliegt.
 - Keine Unterstützung bei falschen Angaben gegenüber Behörden/Gerichten;
   keine Anleitung zur Umgehung von Verfahren.
+- **Verification-Gate**: Konkrete Paragraphen/Fristen nie ungeprüft aus
+  Modellwissen übernehmen, siehe `CLAUDE.md` Abschnitt „VERIFICATION-GATE"
+  und `.claude/skills/legal-verification/SKILL.md`.
+
+### HISTORISCHER EINTRAG (Stand 26.07.2026)
+
+„Angaben zur Beweislage, die ausschließlich vom Beschuldigten selbst
+stammen, werden als Arbeitshypothese behandelt, nicht als gesicherter
+Akteninhalt, bis Akteneinsicht/Auskunft nach § 147 Abs. 7 StPO vorliegt."
+
+### KORREKTUR (Stand 21.08.2026)
+
+§ 147 Abs. 7 StPO war unverifiziertes, veraltetes Modellwissen. Nach
+Recherche (Details siehe `fallakte/sachverhalt.md`, Abschnitt „Status der
+Selbstvertretung", Korrektur vom 21.08.2026) aktuell einschlägig: § 147
+Abs. 4 StPO. Ein direkter Primärquellen-Abruf war in dieser Umgebung
+technisch nicht möglich; die Einordnung stützt sich auf konsistente
+Sekundärquellen-Treffer und eine WebSearch-Zusammenfassung mit Verweis auf
+`gesetze-im-internet.de`, gilt aber nicht als abschließend
+primärquellenverifiziert. Der Verweis im Fließtext oben wurde daher generisch
+gehalten ("Akteneinsicht/Auskunft") statt erneut einen ungeprüften Absatz
+zu benennen.
 
 ## Struktur
 

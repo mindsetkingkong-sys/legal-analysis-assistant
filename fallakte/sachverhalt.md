@@ -38,6 +38,8 @@
 
 ## Status der Selbstvertretung
 
+### HISTORISCHER EINTRAG (Stand 26.07.2026)
+
 - Beschuldigter ist unvertreten (kein Rechtsanwalt)
 - Auskunfts-/Abschriftenantrag nach § 147 Abs. 7 StPO **noch nicht
   gestellt** — wird erstmals mit dem Rückmeldeschreiben vom 26.07.2026
@@ -45,6 +47,48 @@
   vermerkt)
 - Beschuldigter macht von seinem Schweigerecht Gebrauch; Äußerungsbogen wird
   nicht ausgefüllt zurückgesandt
+
+### KORREKTUR (Stand 21.08.2026)
+
+Die oben und im Rückmeldeschreiben vom 30.07.2026 genannte Rechtsgrundlage
+„§ 147 Abs. 7 StPO" war **unverifiziertes, veraltetes Modellwissen** — der
+Agent hat diesen Paragraphen genannt, ohne ihn gegen eine aktuelle
+Primärquelle zu prüfen.
+
+- **LAW-Einordnung nach Recherche**: § 147 Abs. 7 StPO ist in der aktuell
+  auffindbaren Fassung nicht mehr die einschlägige Regelung. Die Norm für
+  Akteneinsicht/Auskunft unverteidigter Beschuldigter findet sich nach
+  übereinstimmenden Rechercheergebnissen aktuell in **§ 147 Abs. 4 StPO**
+  (entsprechende Anwendung der Absätze 1–3 für den unverteidigten
+  Beschuldigten).
+- **Quellenlage/Verifikationsgrad (ehrlich offengelegt)**: In dieser
+  Umgebung war ein direkter Abruf der PRIMARY_SOURCE
+  (`gesetze-im-internet.de`, `dejure.org`, `buzer.de`) technisch nicht
+  möglich (Netzwerk-Egress blockiert diese Domains). Die Einordnung stützt
+  sich auf eine WebSearch-Zusammenfassung, die den Wortlaut von § 147 Abs. 4
+  StPO wiedergibt und dabei auf `gesetze-im-internet.de` als Fundstelle
+  verweist, sowie auf weitere Suchtreffer (juraforum.de, dejure.org,
+  buzer.de, haug.law), die konsistent nur Absätze 1–6 zeigen und keinen
+  Absatz 7 mehr enthalten. Ein **direkter PRIMARY_SOURCE-Abruf durch den
+  Agenten selbst hat nicht stattgefunden** — dieser Punkt gilt daher als
+  **UNKNOWN im engeren Sinne (nicht durch direkten Primärquellen-Abruf
+  bestätigt)**, auch wenn die Recherchelage eindeutig in eine Richtung
+  zeigt.
+- **INFERENCE**: Der bereits gestellte Antrag im Rückmeldeschreiben vom
+  30.07.2026 sollte sich künftig, insbesondere bei weiterer Korrespondenz
+  mit der StA, auf § 147 Abs. 4 StPO beziehen. Das ist keine automatische
+  Fehlerhaftigkeit des bisherigen Vorgehens (die StA hat inhaltlich auf das
+  Schreiben reagiert, siehe Antwort vom 13.08.2026), sondern betrifft nur
+  die korrekte Bezeichnung der Rechtsgrundlage.
+- **UNKNOWN**: Exaktes Datum/Fundstelle der Gesetzesänderung, die zum
+  Wegfall des früheren Absatzes 7 führte, wurde nicht abschließend
+  verifiziert. Empfehlung: Bei nächster Gelegenheit (Akteneinsicht am
+  25.08.2026 oder danach) die aktuelle Fassung von § 147 StPO direkt bei
+  `gesetze-im-internet.de` gegenprüfen, sobald ein Zugriff ohne
+  Netzwerkbeschränkung möglich ist.
+- Der weiterhin bestehende Kernpunkt bleibt unverändert: Beschuldigter ist
+  unvertreten, macht von seinem Schweigerecht Gebrauch, Äußerungsbogen
+  wurde nicht ausgefüllt zurückgesandt.
 
 ## Beweislage (Arbeitshypothese, unverifiziert)
 
@@ -82,3 +126,10 @@
   (`schreiben/terminanfrage-akteneinsicht-email_2026-08-20.md`), da
   Versand per E-Mail schneller ist als Postweg. Bewusst ohne
   Telefonnummer, Rückmeldung wird per E-Mail erbeten.
+- 21.08.2026: **Korrektur** — § 147 Abs. 7 StPO war unverifiziertes,
+  veraltetes Modellwissen; nach Recherche aktuell einschlägig: § 147
+  Abs. 4 StPO. Direkter PRIMARY_SOURCE-Abruf war in dieser Umgebung
+  technisch nicht möglich (Netzwerk-Egress blockiert), daher als nicht
+  vollständig primärquellenverifiziert gekennzeichnet (siehe Korrektur-
+  Block unter „Status der Selbstvertretung"). Historischer Eintrag bleibt
+  erhalten, nicht überschrieben.
