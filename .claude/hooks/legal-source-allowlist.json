@@ -5,15 +5,21 @@
     "eur-lex.europa.eu",
     "bundesgerichtshof.de",
     "bverfg.de",
+    "bundesverfassungsgericht.de",
     "bverwg.de",
+    "bundesverwaltungsgericht.de",
     "bsg.bund.de",
+    "bundessozialgericht.de",
     "bundesfinanzhof.de",
     "bundesarbeitsgericht.de",
     "landesrecht.nrw.de",
     "landesrecht-bw.de",
     "gesetze.berlin.de",
     "landesrecht.hessenrecht.hessen.de",
-    "recht.nrw.de"
+    "recht.nrw.de",
+    "rechtsprechung-im-internet.de",
+    "justiz.nrw",
+    "sta-wuppertal.nrw.de"
   ],
   "SECONDARY_SOURCE": [
     "dejure.org",
@@ -22,6 +28,7 @@
     "anwalt.de",
     "rechtslupe.de",
     "haufe.de",
-    "wikipedia.org"
+    "wikipedia.org",
+    "buzer.de"
   ]
 }
