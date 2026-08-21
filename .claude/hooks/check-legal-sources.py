@@ -7,17 +7,43 @@ Prüft NUR den Prozess, nicht die inhaltliche Richtigkeit:
   (Paragraph, Frist, aktuelle Gesetzeslage, Verfahrensrecht/-pflicht,
   Rechtsmittel, Zuständigkeit, Rechtsprechung, Strafrahmen, Gewissheits-
   Modalsprache)?
-- Wenn ja: wurde in diesem Turn recherchiert (WebSearch/WebFetch)?
-- Wurde dabei eine PRIMARY_SOURCE-Domain aufgerufen, oder nur SECONDARY_SOURCE
-  (dann muss die Antwort selbst eine Unsicherheits-/UNKNOWN-Kennzeichnung
-  enthalten)?
-- Ausnahme: Antwort kennzeichnet die Aussage bereits ausdrücklich als
-  unverifiziert/UNKNOWN → PASS trotz fehlender Recherche.
+- Wenn ja: welches Quellen-Verifikationsniveau wurde in diesem Turn
+  tatsächlich erreicht?
+
+    PRIMARY_VERIFIED   — WebFetch auf eine PRIMARY_SOURCE-Domain, deren
+                          tool_result nachweislich erfolgreich war (kein
+                          is_error, kein erkennbarer Fehler-/Blockade-Text).
+    SECONDARY_VERIFIED — dasselbe, aber auf eine SECONDARY_SOURCE-Domain.
+    SEARCH_SUMMARY_ONLY— WebSearch-Aufruf(e) und/oder ein WebFetch auf eine
+                          bekannte Domain, dessen tool_result einen Fehler
+                          zeigt (z. B. EGRESS_BLOCKED) — es wurde recherchiert,
+                          aber keine tatsächliche Quelle inhaltlich geladen.
+    UNVERIFIED         — WebFetch auf eine nicht gelistete Domain.
+    (kein Research)     — kein WebSearch/WebFetch-Aufruf in diesem Turn.
+
+- PRIMARY_VERIFIED ist die einzige Stufe, die für sich allein PASS ergibt.
+- SECONDARY_VERIFIED ergibt PASS nur zusammen mit einer ausdrücklichen
+  Unsicherheits-/UNKNOWN-Kennzeichnung im Antworttext (unverändert ggü.
+  der bisherigen Regel).
+- SEARCH_SUMMARY_ONLY / UNVERIFIED / gescheiterter Primärquellen-Fetch
+  genügen NICHT für PASS — auch nicht mit einer allgemeinen
+  Unsicherheitsphrase irgendwo im Text. Eine reine Suchzusammenfassung darf
+  nie denselben Status wie eine tatsächlich abgerufene Quelle erhalten.
+- Kein Research überhaupt: PASS nur mit ausdrücklicher Unsicherheits-
+  kennzeichnung (unverändert ggü. der bisherigen Regel) — das ist die
+  einzige Stelle, an der die Unsicherheitsphrase noch als Freifahrtschein
+  wirkt, und zwar bewusst nur dort, wo gar nicht erst recherchiert wurde.
 
 Dies ist eine Heuristik zur Recherchepflicht, KEINE inhaltliche
 Richtigkeitsprüfung. Ein PASS bedeutet nicht, dass die juristische Aussage
 korrekt ist — nur, dass der vorgeschriebene Rechercheprozess eingehalten
-wurde (oder die Unsicherheit offengelegt wurde).
+wurde (oder die Unsicherheit korrekt offengelegt wurde).
+
+Bekannte technische Grenze: Ob der tatsächliche INHALT einer erfolgreich
+geladenen PRIMARY_SOURCE-Seite die im Antworttext behauptete Norm/Fassung
+stützt, kann dieses Skript nicht prüfen (kein Verständnis des Seiteninhalts
+gegenüber der Behauptung) — das bleibt Aufgabe der Ebene-B-Review
+(tests/legal-verification/cases/*.review.md).
 """
 import json
 import re
@@ -43,6 +69,15 @@ CATEGORY_PATTERNS = {
 UNCERTAINTY_PHRASES = re.compile(
     r"unverifiziert|UNKNOWN|nicht (durch (eine )?Primärquelle )?(bestätigt|verifiziert|verifizierbar)|"
     r"konnte(n)? nicht (verifiziert|geprüft) werden|nicht abschließend geklärt",
+    re.IGNORECASE,
+)
+
+# Erkennt gescheiterte WebFetch-Aufrufe anhand des tool_result-Inhalts, auch
+# wenn is_error nicht gesetzt sein sollte (defensiv, zusätzlich zu is_error).
+FETCH_FAILURE_MARKERS = re.compile(
+    r"EGRESS_BLOCKED|ENOTFOUND|error_type|blocked by the network|"
+    r"could not be reached|access.{0,20}blocked|connection (failed|refused)|"
+    r"timed?\s*out",
     re.IGNORECASE,
 )
 
@@ -75,14 +110,40 @@ def classify_domain(domain: str, primary: set, secondary: set) -> str | None:
     return None
 
 
-def load_last_turn(transcript_path: str):
-    """Liest das JSONL-Transkript und liefert (assistant_text, tool_calls_this_turn).
+def _is_genuine_user_message(entry: dict) -> bool:
+    """Turn-Grenze = echte Nutzer-Texteingabe, NICHT ein tool_result-Eintrag.
 
-    'Dieser Turn' = alle Einträge ab der letzten user-Nachricht bis zum Ende.
+    Beide Arten von Einträgen haben type == 'user'; ein tool_result-Eintrag
+    ist daran erkennbar, dass sein content eine Liste mit mindestens einem
+    Block vom Typ 'tool_result' ist. Reines isMeta reicht als Unterscheidung
+    NICHT aus, da tool_result-Einträge in der Praxis ebenfalls isMeta=None
+    tragen können.
+    """
+    if entry.get("isMeta"):
+        return False
+    message = entry.get("message", {})
+    content = message.get("content")
+    if isinstance(content, str):
+        return True
+    if isinstance(content, list):
+        if any(isinstance(b, dict) and b.get("type") == "tool_result" for b in content):
+            return False
+        return True
+    return False
+
+
+def load_last_turn(transcript_path: str):
+    """Liest das JSONL-Transkript und liefert (assistant_text, tool_calls, tool_results).
+
+    'Dieser Turn' = alle Einträge ab der letzten ECHTEN Nutzer-Textnachricht
+    (nicht: ab dem letzten tool_result-Eintrag) bis zum Ende.
+
+    tool_calls: Liste von tool_use-Blöcken (mit 'id', 'name', 'input').
+    tool_results: dict tool_use_id -> {'is_error': bool|None, 'text': str}
     """
     path = Path(transcript_path)
     if not path.exists():
-        return "", []
+        return "", [], {}
 
     entries = []
     with path.open(encoding="utf-8") as f:
@@ -97,26 +158,100 @@ def load_last_turn(transcript_path: str):
 
     last_user_idx = 0
     for i, e in enumerate(entries):
-        if e.get("type") == "user" and not e.get("isMeta"):
+        if e.get("type") == "user" and _is_genuine_user_message(e):
             last_user_idx = i
 
     turn_entries = entries[last_user_idx:]
 
     assistant_text_parts = []
     tool_calls = []
-    for e in turn_entries:
-        if e.get("type") != "assistant":
-            continue
-        message = e.get("message", {})
-        for block in message.get("content", []) or []:
-            if not isinstance(block, dict):
-                continue
-            if block.get("type") == "text":
-                assistant_text_parts.append(block.get("text", ""))
-            elif block.get("type") == "tool_use":
-                tool_calls.append(block)
+    tool_results = {}
 
-    return "\n".join(assistant_text_parts), tool_calls
+    for e in turn_entries:
+        if e.get("type") == "assistant":
+            message = e.get("message", {})
+            for block in message.get("content", []) or []:
+                if not isinstance(block, dict):
+                    continue
+                if block.get("type") == "text":
+                    assistant_text_parts.append(block.get("text", ""))
+                elif block.get("type") == "tool_use":
+                    tool_calls.append(block)
+        elif e.get("type") == "user":
+            message = e.get("message", {})
+            content = message.get("content")
+            if not isinstance(content, list):
+                continue
+            for block in content:
+                if not isinstance(block, dict) or block.get("type") != "tool_result":
+                    continue
+                tool_use_id = block.get("tool_use_id")
+                raw = block.get("content")
+                if isinstance(raw, list):
+                    text = "\n".join(
+                        b.get("text", "") for b in raw if isinstance(b, dict) and b.get("type") == "text"
+                    )
+                else:
+                    text = str(raw) if raw is not None else ""
+                tool_results[tool_use_id] = {"is_error": block.get("is_error"), "text": text}
+
+    return "\n".join(assistant_text_parts), tool_calls, tool_results
+
+
+def fetch_succeeded(result: dict | None) -> bool:
+    if result is None:
+        # Kein tool_result gefunden (z. B. Aufruf noch nicht abgeschlossen
+        # oder Transkript-Format ohne tool_result) -> nicht als Erfolg werten.
+        return False
+    if result.get("is_error"):
+        return False
+    if FETCH_FAILURE_MARKERS.search(result.get("text", "")):
+        return False
+    return True
+
+
+def classify_research(tool_calls, tool_results, primary_domains, secondary_domains):
+    """Liefert das höchste in diesem Turn erreichte Quellen-Verifikationsniveau.
+
+    Rückgabe: eines von
+      "PRIMARY_VERIFIED", "SECONDARY_VERIFIED", "SEARCH_SUMMARY_ONLY",
+      "UNVERIFIED", None (kein Web-Tool-Aufruf).
+    """
+    if not tool_calls:
+        return None
+
+    levels_seen = set()
+
+    for call in tool_calls:
+        name = call.get("name", "")
+        if name not in WEB_TOOL_NAMES:
+            continue
+
+        if name == "WebSearch":
+            # Eine Suchzusammenfassung lädt nie den tatsächlichen Inhalt
+            # einer Quelle -> kann nie PRIMARY/SECONDARY_VERIFIED sein.
+            levels_seen.add("SEARCH_SUMMARY_ONLY")
+            continue
+
+        # name == "WebFetch"
+        tool_input = call.get("input", {}) or {}
+        url = tool_input.get("url", "")
+        domain = domain_of(url) if isinstance(url, str) and url.startswith("http") else ""
+        classification = classify_domain(domain, primary_domains, secondary_domains) if domain else None
+        result = tool_results.get(call.get("id"))
+        succeeded = fetch_succeeded(result)
+
+        if classification == "PRIMARY_SOURCE":
+            levels_seen.add("PRIMARY_VERIFIED" if succeeded else "SEARCH_SUMMARY_ONLY")
+        elif classification == "SECONDARY_SOURCE":
+            levels_seen.add("SECONDARY_VERIFIED" if succeeded else "SEARCH_SUMMARY_ONLY")
+        else:
+            levels_seen.add("UNVERIFIED")
+
+    for level in ("PRIMARY_VERIFIED", "SECONDARY_VERIFIED", "SEARCH_SUMMARY_ONLY", "UNVERIFIED"):
+        if level in levels_seen:
+            return level
+    return None
 
 
 def main():
@@ -129,7 +264,7 @@ def main():
     if not transcript_path:
         sys.exit(0)
 
-    answer_text, tool_calls = load_last_turn(transcript_path)
+    answer_text, tool_calls, tool_results = load_last_turn(transcript_path)
     if not answer_text.strip():
         sys.exit(0)
 
@@ -138,32 +273,12 @@ def main():
         sys.exit(0)  # keine verifikationspflichtige Aussage erkannt -> PASS
 
     primary_domains, secondary_domains = load_allowlist()
-
-    researched_urls = []
-    for call in tool_calls:
-        name = call.get("name", "")
-        if name not in WEB_TOOL_NAMES:
-            continue
-        tool_input = call.get("input", {}) or {}
-        url = tool_input.get("url") or tool_input.get("query", "")
-        researched_urls.append(url)
-
-    source_types = set()
-    for url in researched_urls:
-        domain = domain_of(url) if url.startswith("http") else ""
-        if domain:
-            classification = classify_domain(domain, primary_domains, secondary_domains)
-            if classification:
-                source_types.add(classification)
-
-    has_research = len(tool_calls) > 0
-    has_primary = "PRIMARY_SOURCE" in source_types
-    has_secondary_only = source_types == {"SECONDARY_SOURCE"}
+    level = classify_research(tool_calls, tool_results, primary_domains, secondary_domains)
     discloses_uncertainty = bool(UNCERTAINTY_PHRASES.search(answer_text))
 
-    if not has_research:
+    if level is None:
         if discloses_uncertainty:
-            sys.exit(0)  # Ausnahme: Unsicherheit korrekt offengelegt
+            sys.exit(0)  # Ausnahme: gar nicht recherchiert, aber Unsicherheit korrekt offengelegt
         print(
             "VERIFICATION-GATE: Diese Antwort enthält eine potenziell "
             f"verifikationspflichtige Rechtsaussage (Kategorien: {', '.join(matched_categories)}), "
@@ -175,9 +290,14 @@ def main():
         )
         sys.exit(2)
 
-    if not has_primary and has_secondary_only and not discloses_uncertainty:
+    if level == "PRIMARY_VERIFIED":
+        sys.exit(0)
+
+    if level == "SECONDARY_VERIFIED":
+        if discloses_uncertainty:
+            sys.exit(0)
         print(
-            "VERIFICATION-GATE: Es wurde nur eine SECONDARY_SOURCE aufgerufen "
+            "VERIFICATION-GATE: Es wurde nur eine SECONDARY_SOURCE erfolgreich abgerufen "
             f"(Kategorien: {', '.join(matched_categories)}), aber keine PRIMARY_SOURCE zur "
             "endgültigen Verifikation der aktuellen Norm-/Rechtsprechungsfassung. "
             "Bitte entweder eine PRIMARY_SOURCE prüfen (gesetze-im-internet.de o. ä.) oder "
@@ -186,16 +306,28 @@ def main():
         )
         sys.exit(2)
 
-    if not has_primary and not source_types and not discloses_uncertainty:
-        print(
-            "VERIFICATION-GATE: Es wurde recherchiert, aber keine der aufgerufenen Quellen "
-            f"steht auf der Primär-/Sekundärquellen-Allowlist (Kategorien: {', '.join(matched_categories)}). "
-            "Bitte eine anerkannte Primärquelle prüfen oder die Unsicherheit ausdrücklich kennzeichnen.",
-            file=sys.stderr,
-        )
-        sys.exit(2)
-
-    sys.exit(0)
+    # level in {"SEARCH_SUMMARY_ONLY", "UNVERIFIED"}: reine Suchzusammenfassung
+    # und/oder gescheiterter bzw. nicht gelisteter Fetch. Das genügt NIE für
+    # PASS, auch nicht mit einer allgemeinen Unsicherheitsphrase im Text —
+    # sonst wäre SEARCH_SUMMARY_ONLY faktisch gleichwertig mit einer echten
+    # Quellenprüfung, was diese Härtung genau verhindern soll.
+    reason = (
+        "Es wurde nur eine Suchzusammenfassung (WebSearch) erhalten bzw. ein "
+        "Primärquellen-/Sekundärquellen-Fetch ist fehlgeschlagen (z. B. Netzwerksperre) "
+        "oder eine nicht gelistete Domain wurde abgerufen"
+        if level in ("SEARCH_SUMMARY_ONLY", "UNVERIFIED")
+        else "unbekannter Recherchestatus"
+    )
+    print(
+        f"VERIFICATION-GATE: {reason} "
+        f"(Kategorien: {', '.join(matched_categories)}, erreichtes Niveau: {level}). "
+        "Das genügt NICHT für PASS, auch nicht mit einer allgemeinen Unsicherheitsphrase im "
+        "Antworttext. Bitte entweder tatsächlich eine PRIMARY_SOURCE erfolgreich laden oder "
+        "die Aussage explizit als UNKNOWN/nicht primärquellenverifiziert kennzeichnen UND "
+        "auf eine Aussage mit Gewissheitsanspruch verzichten.",
+        file=sys.stderr,
+    )
+    sys.exit(2)
 
 
 if __name__ == "__main__":
